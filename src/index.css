@@ -1,0 +1,42 @@
+@import "tailwindcss";
+@import url('https://fonts.googleapis.com/css2?family=Inter:wght@300;400;500;600&family=Playfair+Display:ital,wght@0,400..900;1,400..900&display=swap');
+
+@theme {
+  --font-sans: "Inter", ui-sans-serif, system-ui, sans-serif;
+  --font-serif: "Playfair Display", serif;
+
+  --color-primary: #e11d48; /* rose-600 */
+  --color-secondary: #fda4af; /* rose-300 */
+  --color-dark: #4c0519; /* rose-900 */
+  --color-bg-base: #FFF5F7;
+  
+  --animate-float: float 8s ease-in-out infinite;
+  --animate-pulse-slow: pulse 6s cubic-bezier(0.4, 0, 0.6, 1) infinite;
+}
+
+@keyframes float {
+  0%, 100% { transform: translateY(0); }
+  50% { transform: translateY(-30px); }
+}
+
+@layer base {
+  body {
+    @apply bg-[--color-bg-base] text-dark antialiased selection:bg-primary/20;
+  }
+}
+
+.glass {
+  @apply bg-white/40 backdrop-blur-md border border-white/60 shadow-lg;
+}
+
+.glass-dark {
+  @apply bg-white/50 backdrop-blur-xl border border-white/40 shadow-xl;
+}
+
+.text-gradient {
+  @apply bg-clip-text text-transparent bg-gradient-to-r from-primary to-rose-400;
+}
+
+.letter-spacing-wide {
+  letter-spacing: 0.3em;
+}
